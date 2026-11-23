@@ -1,0 +1,8 @@
+UpBeat code, E3D-Online benchmark files and model weights
+
+Licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+You may share and adapt this material for non-commercial purposes, provided you give appropriate credit and indicate
+if changes were made. Full terms: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+The evaluation windows and the speech-match model are derived from Embody 3D, which is itself licensed under
+CC BY-NC 4.0. Embody 3D, BEAT2 and the SMPL-X body model are not included and are subject to their own licenses.

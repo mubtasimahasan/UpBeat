@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UpBeat</title>
+<script>try { var t = localStorage.getItem('upbeat-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<style>
+:root {
+  --bg: #fbfaf8; --surface: #ffffff; --surface-2: #f2f1ee; --text: #1d2125; --muted: #5d6670; --line: #e3e1dc;
+  --teal: #138a7c; --teal-soft: #dff2ef; --pink: #c03f78; --red: #c0392b;
+  --shadow: 0 1px 2px rgba(20, 30, 40, .05), 0 6px 24px rgba(20, 30, 40, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121416; --surface: #1a1d20; --surface-2: #22262a; --text: #e9ecef; --muted: #a2abb4; --line: #2f343a;
+    --teal: #3cc2b0; --teal-soft: #173a36; --pink: #ec7aa9; --red: #f08a7e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 24px rgba(0, 0, 0, .25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121416; --surface: #1a1d20; --surface-2: #22262a; --text: #e9ecef; --muted: #a2abb4; --line: #2f343a;
+  --teal: #3cc2b0; --teal-soft: #173a36; --pink: #ec7aa9; --red: #f08a7e;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 24px rgba(0, 0, 0, .25);
+}
+:root { --orange: #d9822b; --orange-soft: #fbe9d6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --orange: #f0a35a; --orange-soft: #3a2a19; } }
+:root[data-theme="dark"] { --orange: #f0a35a; --orange-soft: #3a2a19; }
+.theme-btn { position: fixed; top: 14px; right: 14px; z-index: 10; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; width: 40px; height: 40px; padding: 0; font-size: 20px; line-height: 1; font-family: inherit; box-shadow: var(--shadow); }
+.theme-btn:hover { border-color: var(--teal); }
+h2 .sec { color: var(--teal); }
+.tldr { font-size: 18px; }
+.tldr b { color: var(--teal); }
+.sound { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.picker-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.picker-row + .picker-row { margin-top: 8px; }
+.picker .group-label { min-width: 84px; }
+.legend span.real { background: var(--orange-soft); color: var(--orange); font-weight: 700; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.narrow { max-width: 860px; }
+header.hero { padding: 64px 0 36px; text-align: center; background: radial-gradient(1200px 400px at 50% -80px, var(--teal-soft), transparent); }
+h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em; }
+h1 .brand { color: var(--teal); }
+.subtitle { font-size: clamp(18px, 2.4vw, 23px); color: var(--muted); margin: 0 auto 26px; max-width: 760px; line-height: 1.35; }
+.nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.nav a { text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-size: 15px; box-shadow: var(--shadow); }
+.nav a:hover { border-color: var(--teal); color: var(--teal); }
+section { padding: 44px 0; }
+section + section { border-top: 1px solid var(--line); }
+h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.01em; }
+.kicker { color: var(--teal); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+.lead { color: var(--muted); margin: 0 0 22px; }
+.figure { background: #fff; border-radius: 14px; border: 1px solid var(--line); padding: 14px; box-shadow: var(--shadow); }
+.figure img { width: 100%; height: auto; display: block; }
+.caption { color: var(--muted); font-size: 15px; margin: 10px 2px 0; line-height: 1.5; }
+.abstract { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 28px; text-align: left; font-size: 16px; }
+.abstract p { margin: 0 0 10px; } .abstract p:last-child { margin: 0; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+.stat .v { font-size: 30px; font-weight: 800; color: var(--teal); line-height: 1.1; }
+.stat.warn .v { color: var(--red); }
+.stat .v small { font-size: 16px; color: var(--muted); font-weight: 600; }
+.stat .l { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 6px; font-size: 19px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+.card.distill { border-top: 4px solid var(--pink); }
+.card.guide { border-top: 4px solid #c9a227; }
+table.audit { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+table.audit th, table.audit td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+table.audit th { background: var(--surface-2); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+table.audit td.num { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; white-space: nowrap; }
+table.audit td.kind { color: var(--muted); font-size: 14px; }
+table.audit tr.ours td { background: var(--teal-soft); font-weight: 700; }
+.bar { height: 8px; border-radius: 4px; background: var(--red); opacity: .8; min-width: 2px; }
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
+.picker { margin-bottom: 14px; }
+.picker .group-label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 4px 0 6px; }
+.chip { cursor: pointer; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 6px 14px; font-size: 15px; font-family: inherit; }
+.chip:hover { border-color: var(--teal); }
+.chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+video { width: 100%; height: auto; display: block; border-radius: 10px; background: #000; }
+.legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; font-size: 14px; color: var(--muted); text-align: center; }
+.legend span { background: var(--surface-2); border-radius: 8px; padding: 6px 4px; }
+.legend span.us { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+.note { font-size: 14px; color: var(--muted); margin-top: 10px; }
+footer { padding: 36px 0 56px; color: var(--muted); font-size: 14px; text-align: center; border-top: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols, .split { grid-template-columns: 1fr; }
+  .legend { font-size: 12px; }
+}
+.authors { font-size: 18px; margin: 0 0 4px; } .authors sup { color: var(--muted); }
+.affil { font-size: 15px; color: var(--muted); margin: 0 0 18px; }
+.links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0 0 22px; }
+.links a { text-decoration: none; color: #fff; background: var(--teal); border-radius: 999px; padding: 8px 20px; font-weight: 600; font-size: 15px; }
+.links a:hover { opacity: .88; }
+pre.bib { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+.note-small { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<button class="theme-btn" type="button" id="theme-btn" aria-label="Switch between light and dark mode" title="Light / dark mode">&#9790;</button>
+
+<header class="hero">
+  <div class="wrap">
+    <h1><span class="brand">UpBeat</span>: Learning to Move Without Looking Ahead for Streaming Co&#8209;Speech Motion Generation</h1>
+    <p class="authors"><span style="white-space:nowrap">Md Mubtasim Ahasan<sup>1</sup></span> &nbsp; <span style="white-space:nowrap">Pranjal Kumar Nandi<sup>2&dagger;</sup></span> &nbsp; <span style="white-space:nowrap">Aman Chadha<sup>3&Dagger;</sup></span> &nbsp; <span style="white-space:nowrap">Amin Ahsan Ali<sup>1</sup></span> &nbsp; <span style="white-space:nowrap">Md Mofijul Islam<sup>3&Dagger;&sect;</sup></span> &nbsp; <span style="white-space:nowrap">A K M Mahbubur Rahman<sup>1&sect;</sup></span></p>
+    <p class="affil"><sup>1</sup>Center for Computational &amp; Data Sciences, Independent University, Bangladesh &nbsp; <sup>2</sup>Therap (BD) Ltd. &nbsp; <sup>3</sup>Amazon GenAI<br><span class="note-small">&dagger;Work does not relate to position at Therap. &nbsp; &Dagger;Work does not relate to position at Amazon. &nbsp; &sect;Equal supervision.</span></p>
+    <div class="links">
+      <a href="https://arxiv.org/abs/2612.12298">Paper</a>
+      <a href="https://arxiv.org/pdf/2612.12298">PDF</a>
+      <a href="https://github.com/mubtasimahasan/UpBeat">Code</a>
+      <a href="https://huggingface.co/mubtasim/UpBeat">Weights</a>
+      <a href="#citation">BibTeX</a>
+    </div>
+    <nav class="nav">
+      <a href="#prior">vs. prior methods</a>
+      <a href="#ablation">Ablation videos</a>
+      <a href="#overview">Overview</a>
+      <a href="#audit">Look-ahead and timing</a>
+      <a href="#method">Method</a>
+      <a href="#benchmark">E3D-Online benchmark</a>
+    </nav>
+    <div class="wrap narrow">
+      <div class="abstract">
+        <p class="tldr"><b>TL;DR:</b> Existing methods often leak future speech through their speech encoding and motion decoding; our look-ahead audit finds baselines that look almost 7 s ahead. UpBeat generates full-body co-speech motion from live speech with zero audio look-ahead, learning from an offline teacher that hears the future speech.</p>
+        <p class="sound">Please turn the sound on.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="prior">
+  <div class="wrap">
+    <h2><span class="sec">Comparison with prior methods:</span> Real vs. UpBeat vs. EMAGE vs. MIBURI</h2>
+    <p class="lead">Held-out windows of our E3D-Online benchmark: the same speech for every system, one generated sample each.</p>
+    <div class="player" data-set="study">
+      <div class="picker" role="group" aria-label="Choose a sample"></div>
+      <video controls preload="metadata" playsinline></video>
+      <div class="legend"><span class="real">Real</span><span class="us">UpBeat (ours)</span><span>EMAGE (offline)</span><span>MIBURI (streaming)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ablation">
+  <div class="wrap">
+    <h2><span class="sec">What distillation adds:</span> Real vs. UpBeat vs. offline teacher vs. online base</h2>
+    <p class="lead">Held-out E3D-Online windows. The offline teacher observes future speech; the online base and UpBeat have zero audio look-ahead.</p>
+    <div class="player" data-set="abl">
+      <div class="picker" role="group" aria-label="Choose a sample"></div>
+      <video controls preload="metadata" playsinline></video>
+      <div class="legend"><span class="real">Real</span><span class="us">UpBeat (zero look-ahead)</span><span>Offline teacher (observes future speech)</span><span>Online base (zero look-ahead)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="wrap">
+    <h2><span class="sec">Overview:</span> Systems called online can silently use future speech</h2>
+    <p class="lead">Existing methods often leak future information through their speech encoding and motion decoding.</p>
+    <div class="figure"><img src="assets/teaser.png" alt="Top: common online pipelines use future speech through full-window speech representations and symmetric motion decoders. Bottom: UpBeat uses only the speech observed so far."></div>
+    <p class="caption">Top: common "online" pipelines still use future speech. Bottom: UpBeat uses only the speech observed so far.</p>
+    <div class="stats">
+      <div class="stat"><div class="v">0<small> s</small></div><div class="l">audio look-ahead of UpBeat, checked end to end by our audit</div></div>
+      <div class="stat"><div class="v">16.7<small> ms</small></div><div class="l">of compute per 66.7 ms motion slot on one GPU: UpBeat runs live, in real time</div></div>
+      <div class="stat"><div class="v">33.2<small>% vs 16.6%</small></div><div class="l">speech-motion retrieval of UpBeat vs. EMAGE, although EMAGE observes 2 s of future speech</div></div>
+      <div class="stat"><div class="v">67<small> ms &rarr; 0</small></div><div class="l">lag of our online baseline without distillation, removed by UpBeat</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="audit">
+  <div class="wrap">
+    <h2><span class="sec">Look-ahead and timing:</span> Measuring look-ahead and timing</h2>
+    <div class="split">
+      <div>
+        <div class="figure"><img src="assets/audit_timing.png" alt="(a) Look-ahead audit: the audio after a cut is replaced by noise and the first output frame that changes gives the look-ahead. (b) Speech-motion timing: real motion and the offline teacher lead the speech, the online base lags, UpBeat is in sync."></div>
+        <p class="caption">(a) The first output frame that changes when the audio after a cut &tau; is replaced by noise gives the look-ahead. (b) Real motion and the offline teacher lead the speech, while the online base lags. UpBeat removes the lag.</p>
+      </div>
+      <div>
+        <p class="lead" style="margin-bottom:16px">Audited look-ahead (maximum over windows and cuts):</p>
+        <table class="audit">
+          <thead><tr><th>System</th><th style="width:34%"></th><th style="text-align:right">Look-ahead</th></tr></thead>
+          <tbody>
+            <tr><td>Full-window HuBERT <span class="kind">(common design)</span></td><td><div class="bar" style="width:99.6%"></div></td><td class="num">6.93 s</td></tr>
+            <tr><td>Super Star <span class="kind">(causal)</span></td><td><div class="bar" style="width:100%"></div></td><td class="num">&ge; 6.96 s</td></tr>
+            <tr><td>EMAGE <span class="kind">(offline)</span></td><td><div class="bar" style="width:28.7%"></div></td><td class="num">2.00 s</td></tr>
+            <tr><td>StreamTalk</td><td><div class="bar" style="width:25.4%"></div></td><td class="num">1.77 s</td></tr>
+            <tr><td>MIBURI <span class="kind">(causal)</span></td><td><div class="bar" style="width:0.6%"></div></td><td class="num">0.04 s</td></tr>
+            <tr class="ours"><td>UpBeat</td><td></td><td class="num">0 s</td></tr>
+          </tbody>
+        </table>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <h2><span class="sec">Method:</span> Overview of UpBeat</h2>
+    
+    <div class="figure"><img src="assets/method_overview.png" alt="(a) Streaming inference: streamed HuBERT, causal transformer, adaptive guidance, residual codes, causal decoder. (b) On-policy distillation from a privileged teacher."></div>
+    <p class="caption">(a) Streaming inference: no step reads future audio. (b) The online student samples its own rollout, and a frozen offline teacher that observes the future speech scores every code of it.</p>
+    </div>
+</section>
+
+
+
+<section id="benchmark">
+  <div class="wrap">
+    <h2><span class="sec">Benchmark:</span> E3D-Online</h2>
+    <p class="lead">Existing co-speech benchmarks are monologues evaluated offline. E3D-Online is a benchmark for online conversational motion generation, built on Embody 3D.</p>
+    <div class="stats">
+      <div class="stat"><div class="v">86k</div><div class="l">training windows (240 h) of multi-person conversation, all seven categories with audio</div></div>
+      <div class="stat"><div class="v">420</div><div class="l">evaluation windows from held-out conversations, in 7 fresh groups of 60 (group 0 is for development)</div></div>
+      <div class="stat"><div class="v">2</div><div class="l">subsets: speaking and listening, split by the person's voice activity</div></div>
+      <div class="stat"><div class="v">5</div><div class="l">metrics: speech match, FD, jerk ratio, lead/lag and audited look-ahead</div></div>
+    </div>
+    <div class="cols" style="margin-top:18px">
+      <div class="card"><h3>Protocol</h3><p>A system is evaluated only on audio it has observed: its look-ahead is audited and reported next to its scores. The model hears only the person's own separated audio track, so the benchmark also covers listening behavior.</p></div>
+      <div class="card"><h3>Metrics</h3><p><b>Speech match:</b> top-5 retrieval accuracy among 60 windows of a contrastive speech-motion embedding. <b>FD:</b> Fr&eacute;chet distance of pose and speed features. <b>Jerk ratio:</b> generated over real jerk, which exposes jitter. <b>Lead/lag:</b> signed lag between loudness and motion speed.</p></div>
+    </div>
+    <p class="note">The splits, window lists, metrics, speech-match model and look-ahead audit are in this repository (<code>e3d_online/</code>, <code>audit/</code>); see the README.</p>
+  </div>
+</section>
+<section id="citation">
+  <div class="wrap narrow">
+    <h2>Citation</h2>
+    <pre class="bib">@article{ahasan2026upbeat,
+  title   = {UpBeat: Learning to Move Without Looking Ahead for Streaming Co-Speech Motion Generation},
+  author  = {Ahasan, Md Mubtasim and Nandi, Pranjal Kumar and Chadha, Aman and Ali, Amin Ahsan and Islam, Md Mofijul and Rahman, A K M Mahbubur},
+  journal = {arXiv preprint arXiv:2612.12298},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Code, benchmark and audit: <a href="https://github.com/mubtasimahasan/UpBeat">github.com/mubtasimahasan/UpBeat</a>.<br>Embody 3D (CC BY-NC 4.0) recordings; bodies rendered with SMPL-X.</div>
+</footer>
+
+<script>
+(function () {
+  var WINDOWS = [
+    { id: 10, sub: "speaking" }, { id: 492, sub: "speaking" }, { id: 406, sub: "speaking" },
+    { id: 134, sub: "listening" }, { id: 107, sub: "listening" }, { id: 300, sub: "listening" }
+  ];
+  document.querySelectorAll(".player[data-set]").forEach(function (player) {
+    var set = player.getAttribute("data-set"), picker = player.querySelector(".picker"), video = player.querySelector("video");
+    var started = false;
+    function show(w, btn) {
+      picker.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var wasPlaying = started && !video.paused;
+      video.poster = "assets/poster_" + set + "_val" + w.id + ".jpg";
+      video.src = "videos/" + set + "_val" + w.id + ".mp4";
+      video.load();
+      if (wasPlaying) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+      started = true;
+    }
+    var only = set === "abl" ? [492, 406, 107, 300] : null;
+    var n = 0, first = null;
+    ["speaking", "listening"].forEach(function (sub) {
+      var row = document.createElement("div"); row.className = "picker-row"; picker.appendChild(row);
+      var lab = document.createElement("span"); lab.className = "group-label"; lab.textContent = sub; row.appendChild(lab);
+      WINDOWS.filter(function (w) { return w.sub === sub && (!only || only.indexOf(w.id) >= 0); }).forEach(function (w) {
+        n += 1;
+        var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+        b.textContent = "Sample " + n;
+        b.addEventListener("click", function () { show(w, b); });
+        row.appendChild(b);
+        if (!first) first = [w, b];
+      });
+    });
+    show(first[0], first[1]);
+  });
+  var btn = document.getElementById("theme-btn"), root = document.documentElement;
+  function dark() { var t = root.getAttribute("data-theme"); return t ? t === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches; }
+  function label() { btn.textContent = dark() ? "\u2600" : "\u263E"; }
+  btn.addEventListener("click", function () {
+    var t = dark() ? "light" : "dark"; root.setAttribute("data-theme", t);
+    try { localStorage.setItem("upbeat-theme", t); } catch (e) {}
+    label();
+  });
+  label();
+})();
+</script>
+</body>
+</html>

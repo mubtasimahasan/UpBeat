@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+full_dataset
+work/
+checkpoints/
+gen/
