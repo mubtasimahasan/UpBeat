@@ -2,7 +2,7 @@
 
 Md Mubtasim Ahasan, Pranjal Kumar Nandi, Aman Chadha, Amin Ahsan Ali, Md Mofijul Islam, A K M Mahbubur Rahman
 
-[Paper (arXiv:2612.12298)](https://arxiv.org/abs/2612.12298) | [Project page](https://mubtasimahasan.github.io/UpBeat/) | [Weights](https://huggingface.co/mubtasim/UpBeat)
+[Paper (arXiv:2612.12298)](https://arxiv.org/abs/2612.12298) | [Project page](https://mubtasimahasan.github.io/UpBeat/) | [Weights](https://huggingface.co/mubtasim/UpBeat) | [E3D-Online dataset](https://huggingface.co/datasets/mubtasim/E3D-Online)
 
 Code for **UpBeat**, an online speech-to-motion model whose every output frame depends only on speech heard so far,
 together with the **E3D-Online** benchmark and the **look-ahead audit** introduced in the paper.
@@ -41,9 +41,18 @@ need the SMPL-X model files (obtain them from the SMPL-X website).
 
 ## Data
 
-Download Embody 3D from its provider and link its root as `full_dataset/` in the
-directory you run from (all paths in the split files start with `full_dataset/`). The splits are in
-`e3d_online/splits/`:
+E3D-Online uses the audio and SMPL-X packs of four Embody 3D parts: DAYLIFE, DYADIC, MULTIPERSON and SCENARIOS
+(about 230 GB zipped). Request access on the [Embody 3D page](https://www.meta.com/emerging-tech/codec-avatars/embody-3d),
+download those eight zip files, and unzip them into one folder:
+```bash
+cd /path/to/embody3d
+for f in embody_3d__*_audio.zip embody_3d__*_smplx.zip; do unzip -q -n "$f"; done
+cd /path/to/UpBeat && ln -s /path/to/embody3d full_dataset    # all split paths start with full_dataset/
+```
+The [dataset card](https://huggingface.co/datasets/mubtasim/E3D-Online) lists the files and has a script that checks
+the data are complete. The splits are in
+`e3d_online/splits/` (also on Hugging Face as
+[mubtasim/E3D-Online](https://huggingface.co/datasets/mubtasim/E3D-Online), loadable with `datasets.load_dataset`):
 - `train_recordings.txt` (9,414 tracks) and `val_recordings.txt` (531 tracks). Validation conversations are disjoint
   from training.
 - `eval_windows.csv`: one 10 s window per validation track, with its evaluation group and speaking / listening label.
